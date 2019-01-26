@@ -36,11 +36,37 @@ cd ..
 git clone https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git --depth=1
 cd linux/
 
-# runs for 5-10 minutes
+# prepare env
+export ARCH=arm
+export CROSS_COMPILE=arm-linux-gnueabihf-
+
+# prepare config
 make clean
-make ARCH=arm CROSS_COMPILE=arm-linux-gnueabihf- sunxi_defconfig
-make -j4 ARCH=arm CROSS_COMPILE=arm-linux-gnueabihf- zImage modules dtbs
+make sunxi_defconfig
+cat > allwinner-config << -'EOF'
+	CONFIG_R8188EU=m
+	CONFIG_STAGING=y
+	CONFIG_WLAN=y
+	CONFIG_CFG80211=y
+
+	CONFIG_USB_RTL8150=m
+
+	CONFIG_MTD=y
+	CONFIG_MTD_NAND=y
+	CONFIG_MTD_NAND_SUNXI=m
+
+	CONFIG_STAGING_MEDIA=y
+	CONFIG_VIDEO_SUNXI=y
+EOF
+./scripts/kconfig/merge_config.sh .config allwinner-config
+
+# compilation runs for 5-10 minutes
+make -j4 zImage modules dtbs
 cd ..
+
+# env clean up
+unset ARCH
+unset CROSS_COMPILE
 ```
 
 ## Prepare boot script
