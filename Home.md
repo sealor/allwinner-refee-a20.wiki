@@ -1,6 +1,6 @@
 # Ubuntu on Allwinner Refee A20
 
-This manual describes how to install ARM-Ubuntu 18.04 on the System-On-Board "Allwinner Refee A20".
+This manual describes how to install ARM-Ubuntu 18.04 on SD-card for System-On-Board "Allwinner Refee A20".  
 The following shell commands can be executed on Ubuntu 18.04.
 
 ## Install prerequisites
