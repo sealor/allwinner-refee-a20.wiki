@@ -43,7 +43,7 @@ export CROSS_COMPILE=arm-linux-gnueabihf-
 # prepare config
 make clean
 make sunxi_defconfig
-cat > allwinner-config << -'EOF'
+cat > allwinner-config <<- 'EOF'
 	CONFIG_R8188EU=m
 	CONFIG_STAGING=y
 	CONFIG_WLAN=y
@@ -72,7 +72,7 @@ unset CROSS_COMPILE
 ## Prepare boot script
 
 ```bash
-cat >boot.cmd <<- 'EOF'
+cat > boot.cmd <<- 'EOF'
 	setenv bootargs console=ttyS0,115200 root=/dev/mmcblk0p2 rootwait panic=30
 	setenv video-mode sunxi:1024x768-24@60,monitor=hdmi,hpd=0,edid=0
 
