@@ -24,7 +24,7 @@ git checkout "${TAG}"
 # available u-boot configurations in (u-boot/configs/*_defconfig)
 DEFCONFIG="A20-Olimex-SOM204-EVB-eMMC_defconfig"
 make clean
-make CROSS_COMPILE=arm-linux-gnueabihf- ${DEFCONFIG}
+make CROSS_COMPILE=arm-linux-gnueabihf- A20-OLinuXino_MICRO_defconfig
 make CROSS_COMPILE=arm-linux-gnueabihf-
 cd ..
 ```
